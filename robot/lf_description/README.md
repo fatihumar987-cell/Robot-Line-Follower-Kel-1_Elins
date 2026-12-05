@@ -2,12 +2,15 @@
 
 Acuan sementara: ROS 2 Jazzy + Gazebo Harmonic (Ubuntu 24.04 atau container yang sesuai). Belum diuji runtime; sesuaikan dengan environment resmi kelompok sebelum merge.
 
-## Spesifikasi awal (meter, kg)
-- Chassis 0.22 × 0.15 × 0.04 m, massa 0.8 kg.
-- Dua roda penggerak, radius 0.045 m, lebar 0.025 m, jarak antarpusat 0.185 m.
-- Satu penyangga bola belakang; collision, inertia dan friksi awal tersedia.
-- +X maju, +Y kiri, +Z atas.
-- Frame camera_link sementara: posisi (0.085, 0, 0.045) m relatif base_link, pitch +0.70 rad. Sensor kamera dan optical frame belum dipasang; koordinasikan dengan anggota 2.
+## Spesifikasi revisi PCB-style (meter, kg)
+- Bentuk terinspirasi foto robot LF: PCB belakang melintang, lengan sempit ke depan, dan bar sensor berbentuk busur.
+- PCB belakang 0.104 × 0.146 m, ketebalan 0.003 m; panjang total sekitar 0.26 m, lebar busur sekitar 0.28 m.
+- Dua roda belakang, radius 0.028 m, lebar 0.022 m, jarak antarpusat 0.17 m.
+- Massa badan dan komponen elektronik diperkirakan 0.45 kg; roda 0.055 kg per roda.
+- Penyangga bola kecil di depan untuk stabilitas. Inertia, collision, dan friction masih berupa estimasi.
+- Baterai, OLED, motor dan 13 chip sensor pada busur adalah detail visual; belum ada sensor garis aktif.
+- +X maju, +Y kiri, +Z atas. Antarmuka kamera untuk anggota 2 tetap di (0.085, 0, 0.045) m relatif base_link, pitch +0.70 rad; posisi harus disepakati.
+- Dimensi adalah rancangan simulasi, bukan hasil pengukuran foto.
 
 ## Build dan uji (terminal Linux/ROS 2, dari root repository)
 
