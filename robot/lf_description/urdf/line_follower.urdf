@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="line_follower">
-  <!-- PCB-inspired design, approximate dimensions; SI units. +X forward. -->
+  <!-- Industrial visual meshes; original drive geometry, SI units. +X forward. -->
   <material name="blue"><color rgba="0.025 0.32 0.67 1"/></material>
   <material name="rubber"><color rgba="0.05 0.05 0.055 1"/></material>
   <material name="silver"><color rgba="0.72 0.74 0.76 1"/></material>
@@ -16,123 +16,50 @@
   <link name="base_link">
     <!-- Estimated lumped inertia for PCB and mounted electronics, not measured. -->
     <inertial><origin xyz="0.043 0 0.010"/><mass value="0.45"/><inertia ixx="0.0012" ixy="0" ixz="0" iyy="0.0028" iyz="0" izz="0.0038"/></inertial>
-    <visual name="rear_pcb"><origin xyz="0.008 0 0" rpy="0 0 0"/><geometry><box size="0.104 0.146 0.003"/></geometry><material name="blue"/></visual>
+    <visual name="chassis"><geometry><mesh filename="package://lf_description/meshes/chassis.dae"/></geometry></visual>
     <collision name="rear_pcb"><origin xyz="0.008 0 0" rpy="0 0 0"/><geometry><box size="0.104 0.146 0.003"/></geometry></collision>
-    <visual name="center_pcb"><origin xyz="0.066 0 0" rpy="0 0 0"/><geometry><box size="0.043 0.084 0.003"/></geometry><material name="blue"/></visual>
     <collision name="center_pcb"><origin xyz="0.066 0 0" rpy="0 0 0"/><geometry><box size="0.043 0.084 0.003"/></geometry></collision>
-    <visual name="forward_arm"><origin xyz="0.13 0 0" rpy="0 0 0"/><geometry><box size="0.14 0.036 0.003"/></geometry><material name="blue"/></visual>
     <collision name="forward_arm"><origin xyz="0.13 0 0" rpy="0 0 0"/><geometry><box size="0.14 0.036 0.003"/></geometry></collision>
-    <visual name="arc_0"><origin xyz="0.144456 -0.130075 0" rpy="0 0 -0.871268"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_0"><origin xyz="0.144456 -0.130075 0" rpy="0 0 -0.871268"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_1"><origin xyz="0.153603 -0.121792 0" rpy="0 0 -0.798663"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_1"><origin xyz="0.153603 -0.121792 0" rpy="0 0 -0.798663"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_2"><origin xyz="0.162126 -0.112867 0" rpy="0 0 -0.726057"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_2"><origin xyz="0.162126 -0.112867 0" rpy="0 0 -0.726057"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_3"><origin xyz="0.169978 -0.103348 0" rpy="0 0 -0.653451"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_3"><origin xyz="0.169978 -0.103348 0" rpy="0 0 -0.653451"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_4"><origin xyz="0.17712 -0.093284 0" rpy="0 0 -0.580846"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_4"><origin xyz="0.17712 -0.093284 0" rpy="0 0 -0.580846"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_5"><origin xyz="0.183512 -0.082729 0" rpy="0 0 -0.50824"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_5"><origin xyz="0.183512 -0.082729 0" rpy="0 0 -0.50824"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_6"><origin xyz="0.189122 -0.071738 0" rpy="0 0 -0.435634"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_6"><origin xyz="0.189122 -0.071738 0" rpy="0 0 -0.435634"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_7"><origin xyz="0.19392 -0.060368 0" rpy="0 0 -0.363028"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_7"><origin xyz="0.19392 -0.060368 0" rpy="0 0 -0.363028"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_8"><origin xyz="0.197881 -0.048681 0" rpy="0 0 -0.290423"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_8"><origin xyz="0.197881 -0.048681 0" rpy="0 0 -0.290423"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_9"><origin xyz="0.200983 -0.036737 0" rpy="0 0 -0.217817"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_9"><origin xyz="0.200983 -0.036737 0" rpy="0 0 -0.217817"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_10"><origin xyz="0.203211 -0.024599 0" rpy="0 0 -0.145211"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_10"><origin xyz="0.203211 -0.024599 0" rpy="0 0 -0.145211"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_11"><origin xyz="0.204552 -0.012332 0" rpy="0 0 -0.072606"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_11"><origin xyz="0.204552 -0.012332 0" rpy="0 0 -0.072606"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_12"><origin xyz="0.205 0 0" rpy="0 0 0"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_12"><origin xyz="0.205 0 0" rpy="0 0 0"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_13"><origin xyz="0.204552 0.012332 0" rpy="0 0 0.072606"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_13"><origin xyz="0.204552 0.012332 0" rpy="0 0 0.072606"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_14"><origin xyz="0.203211 0.024599 0" rpy="0 0 0.145211"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_14"><origin xyz="0.203211 0.024599 0" rpy="0 0 0.145211"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_15"><origin xyz="0.200983 0.036737 0" rpy="0 0 0.217817"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_15"><origin xyz="0.200983 0.036737 0" rpy="0 0 0.217817"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_16"><origin xyz="0.197881 0.048681 0" rpy="0 0 0.290423"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_16"><origin xyz="0.197881 0.048681 0" rpy="0 0 0.290423"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_17"><origin xyz="0.19392 0.060368 0" rpy="0 0 0.363028"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_17"><origin xyz="0.19392 0.060368 0" rpy="0 0 0.363028"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_18"><origin xyz="0.189122 0.071738 0" rpy="0 0 0.435634"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_18"><origin xyz="0.189122 0.071738 0" rpy="0 0 0.435634"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_19"><origin xyz="0.183512 0.082729 0" rpy="0 0 0.50824"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_19"><origin xyz="0.183512 0.082729 0" rpy="0 0 0.50824"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_20"><origin xyz="0.17712 0.093284 0" rpy="0 0 0.580846"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_20"><origin xyz="0.17712 0.093284 0" rpy="0 0 0.580846"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_21"><origin xyz="0.169978 0.103348 0" rpy="0 0 0.653451"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_21"><origin xyz="0.169978 0.103348 0" rpy="0 0 0.653451"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_22"><origin xyz="0.162126 0.112867 0" rpy="0 0 0.726057"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_22"><origin xyz="0.162126 0.112867 0" rpy="0 0 0.726057"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_23"><origin xyz="0.153603 0.121792 0" rpy="0 0 0.798663"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_23"><origin xyz="0.153603 0.121792 0" rpy="0 0 0.798663"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="arc_24"><origin xyz="0.144456 0.130075 0" rpy="0 0 0.871268"/><geometry><box size="0.018 0.013348 0.003"/></geometry><material name="blue"/></visual>
-    <collision name="arc_24"><origin xyz="0.144456 0.130075 0" rpy="0 0 0.871268"/><geometry><box size="0.018 0.013348 0.003"/></geometry></collision>
-    <visual name="sensor_chip_0"><origin xyz="0.148752 -0.126335 -0.0035" rpy="0 0 -0.837758"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_0"><origin xyz="0.148752 -0.126335 0.0025" rpy="0 0 -0.837758"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_1"><origin xyz="0.165228 -0.109274 -0.0035" rpy="0 0 -0.698132"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_1"><origin xyz="0.165228 -0.109274 0.0025" rpy="0 0 -0.698132"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_2"><origin xyz="0.179168 -0.090086 -0.0035" rpy="0 0 -0.558505"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_2"><origin xyz="0.179168 -0.090086 0.0025" rpy="0 0 -0.558505"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_3"><origin xyz="0.190303 -0.069145 -0.0035" rpy="0 0 -0.418879"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_3"><origin xyz="0.190303 -0.069145 0.0025" rpy="0 0 -0.418879"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_4"><origin xyz="0.198414 -0.046858 -0.0035" rpy="0 0 -0.279253"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_4"><origin xyz="0.198414 -0.046858 0.0025" rpy="0 0 -0.279253"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_5"><origin xyz="0.203346 -0.023659 -0.0035" rpy="0 0 -0.139626"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_5"><origin xyz="0.203346 -0.023659 0.0025" rpy="0 0 -0.139626"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_6"><origin xyz="0.205 0 -0.0035" rpy="0 0 0"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_6"><origin xyz="0.205 0 0.0025" rpy="0 0 0"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_7"><origin xyz="0.203346 0.023659 -0.0035" rpy="0 0 0.139626"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_7"><origin xyz="0.203346 0.023659 0.0025" rpy="0 0 0.139626"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_8"><origin xyz="0.198414 0.046858 -0.0035" rpy="0 0 0.279253"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_8"><origin xyz="0.198414 0.046858 0.0025" rpy="0 0 0.279253"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_9"><origin xyz="0.190303 0.069145 -0.0035" rpy="0 0 0.418879"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_9"><origin xyz="0.190303 0.069145 0.0025" rpy="0 0 0.418879"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_10"><origin xyz="0.179168 0.090086 -0.0035" rpy="0 0 0.558505"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_10"><origin xyz="0.179168 0.090086 0.0025" rpy="0 0 0.558505"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_11"><origin xyz="0.165228 0.109274 -0.0035" rpy="0 0 0.698132"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_11"><origin xyz="0.165228 0.109274 0.0025" rpy="0 0 0.698132"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="sensor_chip_12"><origin xyz="0.148752 0.126335 -0.0035" rpy="0 0 0.837758"/><geometry><box size="0.006 0.007 0.003"/></geometry><material name="chip"/></visual>
-    <visual name="sensor_pad_12"><origin xyz="0.148752 0.126335 0.0025" rpy="0 0 0.837758"/><geometry><box size="0.007 0.008 0.001"/></geometry><material name="gold"/></visual>
-    <visual name="battery"><origin xyz="0.005 0 0.014" rpy="0 0 0"/><geometry><box size="0.06 0.065 0.025"/></geometry><material name="battery"/></visual>
+    <collision name="arc_0"><origin xyz="0.144456 -0.130075 0.001" rpy="0 0 -0.871268"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_1"><origin xyz="0.153603 -0.121792 0.001" rpy="0 0 -0.798663"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_2"><origin xyz="0.162126 -0.112867 0.001" rpy="0 0 -0.726057"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_3"><origin xyz="0.169978 -0.103348 0.001" rpy="0 0 -0.653451"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_4"><origin xyz="0.17712 -0.093284 0.001" rpy="0 0 -0.580846"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_5"><origin xyz="0.183512 -0.082729 0.001" rpy="0 0 -0.50824"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_6"><origin xyz="0.189122 -0.071738 0.001" rpy="0 0 -0.435634"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_7"><origin xyz="0.19392 -0.060368 0.001" rpy="0 0 -0.363028"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_8"><origin xyz="0.197881 -0.048681 0.001" rpy="0 0 -0.290423"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_9"><origin xyz="0.200983 -0.036737 0.001" rpy="0 0 -0.217817"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_10"><origin xyz="0.203211 -0.024599 0.001" rpy="0 0 -0.145211"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_11"><origin xyz="0.204552 -0.012332 0.001" rpy="0 0 -0.072606"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_12"><origin xyz="0.205 0 0.001" rpy="0 0 0"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_13"><origin xyz="0.204552 0.012332 0.001" rpy="0 0 0.072606"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_14"><origin xyz="0.203211 0.024599 0.001" rpy="0 0 0.145211"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_15"><origin xyz="0.200983 0.036737 0.001" rpy="0 0 0.217817"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_16"><origin xyz="0.197881 0.048681 0.001" rpy="0 0 0.290423"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_17"><origin xyz="0.19392 0.060368 0.001" rpy="0 0 0.363028"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_18"><origin xyz="0.189122 0.071738 0.001" rpy="0 0 0.435634"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_19"><origin xyz="0.183512 0.082729 0.001" rpy="0 0 0.50824"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_20"><origin xyz="0.17712 0.093284 0.001" rpy="0 0 0.580846"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_21"><origin xyz="0.169978 0.103348 0.001" rpy="0 0 0.653451"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_22"><origin xyz="0.162126 0.112867 0.001" rpy="0 0 0.726057"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_23"><origin xyz="0.153603 0.121792 0.001" rpy="0 0 0.798663"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
+    <collision name="arc_24"><origin xyz="0.144456 0.130075 0.001" rpy="0 0 0.871268"/><geometry><box size="0.020 0.013348 0.018"/></geometry></collision>
     <collision name="battery"><origin xyz="0.005 0 0.014" rpy="0 0 0"/><geometry><box size="0.06 0.065 0.025"/></geometry></collision>
-    <visual name="battery_label"><origin xyz="0.005 0 0.027" rpy="0 0 0"/><geometry><box size="0.045 0.052 0.001"/></geometry><material name="label"/></visual>
-    <visual name="display_board"><origin xyz="0.049 0 0.004" rpy="0 0 0"/><geometry><box size="0.032 0.038 0.005"/></geometry><material name="green"/></visual>
-    <visual name="oled_screen"><origin xyz="0.049 0 0.008" rpy="0 0 0"/><geometry><box size="0.025 0.028 0.004"/></geometry><material name="chip"/></visual>
-    <visual name="oled_glass"><origin xyz="0.049 0 0.0105" rpy="0 0 0"/><geometry><box size="0.022 0.025 0.001"/></geometry><material name="screen"/></visual>
-    <visual name="motor_right"><origin xyz="0 -0.059 0.009" rpy="0 0 0"/><geometry><box size="0.028 0.025 0.018"/></geometry><material name="silver"/></visual>
     <collision name="motor_right"><origin xyz="0 -0.059 0.009" rpy="0 0 0"/><geometry><box size="0.028 0.025 0.018"/></geometry></collision>
-    <visual name="motor_cap_-1"><origin xyz="0 -0.059 0.019" rpy="0 0 0"/><geometry><box size="0.021 0.02 0.002"/></geometry><material name="chip"/></visual>
-    <visual name="motor_left"><origin xyz="0 0.059 0.009" rpy="0 0 0"/><geometry><box size="0.028 0.025 0.018"/></geometry><material name="silver"/></visual>
     <collision name="motor_left"><origin xyz="0 0.059 0.009" rpy="0 0 0"/><geometry><box size="0.028 0.025 0.018"/></geometry></collision>
-    <visual name="motor_cap_1"><origin xyz="0 0.059 0.019" rpy="0 0 0"/><geometry><box size="0.021 0.02 0.002"/></geometry><material name="chip"/></visual>
-    <visual name="button_0"><origin xyz="-0.038 -0.057 0.004" rpy="0 0 0"/><geometry><box size="0.008 0.008 0.005"/></geometry><material name="chip"/></visual>
-    <visual name="button_1"><origin xyz="-0.024 -0.057 0.004" rpy="0 0 0"/><geometry><box size="0.008 0.008 0.005"/></geometry><material name="chip"/></visual>
-    <visual name="button_2"><origin xyz="-0.01 -0.057 0.004" rpy="0 0 0"/><geometry><box size="0.008 0.008 0.005"/></geometry><material name="chip"/></visual>
-    <visual name="button_3"><origin xyz="0.004 -0.057 0.004" rpy="0 0 0"/><geometry><box size="0.008 0.008 0.005"/></geometry><material name="chip"/></visual>
-    <visual name="trace_-1_0"><origin xyz="0.124 -0.006 0.0016" rpy="0 0 0"/><geometry><box size="0.11 0.00055 0.00012"/></geometry><material name="trace"/></visual>
-    <visual name="trace_-1_1"><origin xyz="0.124 -0.009 0.0016" rpy="0 0 0"/><geometry><box size="0.11 0.00055 0.00012"/></geometry><material name="trace"/></visual>
-    <visual name="trace_-1_2"><origin xyz="0.124 -0.012 0.0016" rpy="0 0 0"/><geometry><box size="0.11 0.00055 0.00012"/></geometry><material name="trace"/></visual>
-    <visual name="trace_1_0"><origin xyz="0.124 0.006 0.0016" rpy="0 0 0"/><geometry><box size="0.11 0.00055 0.00012"/></geometry><material name="trace"/></visual>
-    <visual name="trace_1_1"><origin xyz="0.124 0.009 0.0016" rpy="0 0 0"/><geometry><box size="0.11 0.00055 0.00012"/></geometry><material name="trace"/></visual>
-    <visual name="trace_1_2"><origin xyz="0.124 0.012 0.0016" rpy="0 0 0"/><geometry><box size="0.11 0.00055 0.00012"/></geometry><material name="trace"/></visual>
+      <collision name="deck_center"><origin xyz="0.1 0 0"/><geometry><box size="0.09 0.065 0.006"/></geometry></collision>
   </link>
   <link name="left_wheel_link">
     <inertial><mass value="0.055"/><inertia ixx="0.0000130" ixy="0" ixz="0" iyy="0.00002156" iyz="0" izz="0.0000130"/></inertial>
-    <visual name="tire"><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.028" length="0.022"/></geometry><material name="rubber"/></visual>
-    <visual name="hub"><origin xyz="0 0.011 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.012" length="0.002"/></geometry><material name="silver"/></visual>
+    <visual name="wheel"><geometry><mesh filename="package://lf_description/meshes/wheel.dae"/></geometry></visual>
     <collision><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.028" length="0.022"/></geometry></collision>
   </link>
   <joint name="left_wheel_joint" type="continuous"><parent link="base_link"/><child link="left_wheel_link"/><origin xyz="0 0.085 -0.004"/><axis xyz="0 1 0"/><limit effort="2.0" velocity="20.0"/><dynamics damping="0.01" friction="0"/></joint>
   <gazebo reference="left_wheel_link"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
   <link name="right_wheel_link">
     <inertial><mass value="0.055"/><inertia ixx="0.0000130" ixy="0" ixz="0" iyy="0.00002156" iyz="0" izz="0.0000130"/></inertial>
-    <visual name="tire"><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.028" length="0.022"/></geometry><material name="rubber"/></visual>
-    <visual name="hub"><origin xyz="0 -0.011 0" rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.012" length="0.002"/></geometry><material name="silver"/></visual>
+    <visual name="wheel"><geometry><mesh filename="package://lf_description/meshes/wheel.dae"/></geometry></visual>
     <collision><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius="0.028" length="0.022"/></geometry></collision>
   </link>
   <joint name="right_wheel_joint" type="continuous"><parent link="base_link"/><child link="right_wheel_link"/><origin xyz="0 -0.085 -0.004"/><axis xyz="0 1 0"/><limit effort="2.0" velocity="20.0"/><dynamics damping="0.01" friction="0"/></joint>
@@ -145,7 +72,7 @@
   </link>
   <joint name="caster_joint" type="fixed"><parent link="base_link"/><child link="caster_link"/><origin xyz="0.15 0 -0.022"/></joint>
   <gazebo reference="caster_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
-  <gazebo reference="caster_link"><mu1>0.05</mu1><mu2>0.05</mu2></gazebo>
+  <gazebo reference="caster_link"><material>Gazebo/Grey</material><mu1>0.05</mu1><mu2>0.05</mu2></gazebo>
   <!-- Camera interface retained; visual sensor chips are not active simulated sensors. -->
   <link name="camera_link"/>
   <joint name="camera_mount_joint" type="fixed"><parent link="base_link"/><child link="camera_link"/><origin xyz="0.085 0 0.045" rpy="0 0.70 0"/></joint>

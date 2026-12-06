@@ -12,6 +12,9 @@ Target: ROS 2 Humble + Gazebo Classic 11.10.2, sesuai container line_follower_si
 - +X maju, +Y kiri, +Z atas. Antarmuka kamera untuk anggota 2 tetap di (0.085, 0, 0.045) m relatif base_link, pitch +0.70 rad; posisi harus disepakati.
 - Dimensi adalah rancangan simulasi, bukan hasil pengukuran foto.
 
+## Revisi visual industrial
+Mesh COLLADA berwarna (hitam, silver, oranye) dengan busur kontinu, detail roda, cover elektronik, baterai, baut, dan indikator. Material tertanam pada mesh agar tidak bergantung pada warna URDF yang sering diabaikan Gazebo Classic. Detail hanya visual; sensor garis belum aktif. Jarak roda 0.17 m, diameter 0.056 m, joint, topik dan parameter penggerak tetap. Collision disederhanakan, termasuk deck dan busur; massa/inertia tetap estimasi dan perlu uji ulang. Bentuk ini merupakan pendekatan simulasi, bukan CAD siap produksi.
+
 ## Build dan uji (terminal Linux/ROS 2, dari root repository)
 
 ```bash
