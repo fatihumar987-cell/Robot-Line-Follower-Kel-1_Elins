@@ -38,11 +38,12 @@ ROS 2 Humble + Gazebo Classic 11.10.2. Model V3 berhasil tampil dan kontrol keyb
 
 ## Anggota dan pembagian tugas
 
-Daftar nama, username GitHub, dan pembagian tugas diisi oleh kelompok.
-
-| Nama | Username GitHub | Tugas |
-| --- | --- | --- |
-| TBD | TBD | TBD |
+| Anggota | Nama | Tanggung jawab utama | Hasil yang diserahkan | Ketergantungan |
+| --- | --- | --- | --- | --- |
+| 1 — Model robot | Fatih Umar Haqqoni | URDF, roda, joint, fisika, penggerak differential drive | Model robot yang dapat bergerak berdasarkan perintah kecepatan | Koordinasi posisi kamera dengan anggota 2 |
+| 2 — Lintasan dan sensor | Muhammad Daffa Khalif Rahesa | World Gazebo, garis, sensor kamera virtual | Lintasan dapat dimuat dan citra garis tersedia | Model robot anggota 1 |
+| 3 — Program kontrol | Radith Rahmana Putra | Deteksi garis, algoritma kontrol, pengaturan kecepatan | Node ROS 2 yang menghasilkan perintah gerak otomatis | Format data sensor dan perintah gerak disepakati |
+| 4 — Integrasi dan pengujian | CHRISTOPHER ABEL NATHANIEL | Launch, bridge/remapping bila diperlukan, pengujian, penyusunan README dan laporan | Simulasi dapat dijalankan dengan satu perintah, hasil uji dan dokumentasi lengkap | Hasil anggota 1–3 |
 
 ## Panduan kontribusi
 
