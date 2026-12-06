@@ -10,24 +10,20 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     share = Path(get_package_share_directory('lf_description'))
-    gz_share = Path(get_package_share_directory('ros_gz_sim'))
+    gazebo_share = Path(get_package_share_directory('gazebo_ros'))
     urdf = share / 'urdf' / 'line_follower.urdf'
     world = share / 'worlds' / 'test.world.sdf'
-    bridge = share / 'config' / 'bridge.yaml'
     return LaunchDescription([
-        DeclareLaunchArgument('gz_args', default_value=f'-r "{world}"',
-                              description='Gazebo arguments; use -s for server-only'),
+        DeclareLaunchArgument('gui', default_value='true'),
         IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(str(gz_share / 'launch' / 'gz_sim.launch.py')),
-            launch_arguments={'gz_args': LaunchConfiguration('gz_args')}.items()),
+            PythonLaunchDescriptionSource(str(gazebo_share / 'launch' / 'gazebo.launch.py')),
+            launch_arguments={'world': str(world),
+                              'gui': LaunchConfiguration('gui')}.items()),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              parameters=[{'robot_description': urdf.read_text(), 'use_sim_time': True}],
              output='screen'),
-        Node(package='ros_gz_bridge', executable='parameter_bridge',
-             parameters=[{'config_file': str(bridge), 'use_sim_time': True}],
-             output='screen'),
-        Node(package='ros_gz_sim', executable='create',
-             arguments=['-world', 'lf_test', '-name', 'line_follower',
-                        '-file', str(urdf), '-z', '0.01'],
+        Node(package='gazebo_ros', executable='spawn_entity.py',
+             arguments=['-entity', 'line_follower', '-file', str(urdf),
+                        '-z', '0.01', '-timeout', '60'],
              output='screen'),
     ])

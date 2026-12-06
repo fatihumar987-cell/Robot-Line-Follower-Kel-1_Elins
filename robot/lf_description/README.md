@@ -1,6 +1,6 @@
 # LF description — model robot (Anggota 1)
 
-Acuan sementara: ROS 2 Jazzy + Gazebo Harmonic (Ubuntu 24.04 atau container yang sesuai). Belum diuji runtime; sesuaikan dengan environment resmi kelompok sebelum merge.
+Target: ROS 2 Humble + Gazebo Classic 11.10.2, sesuai container line_follower_sim. Belum diuji runtime. Tidak memerlukan ros_gz_bridge untuk plugin Classic.
 
 ## Spesifikasi revisi PCB-style (meter, kg)
 - Bentuk terinspirasi foto robot LF: PCB belakang melintang, lengan sempit ke depan, dan bar sensor berbentuk busur.
@@ -15,12 +15,14 @@ Acuan sementara: ROS 2 Jazzy + Gazebo Harmonic (Ubuntu 24.04 atau container yang
 ## Build dan uji (terminal Linux/ROS 2, dari root repository)
 
 ```bash
-source /opt/ros/jazzy/setup.bash
-sudo apt install ros-jazzy-ros-gz ros-jazzy-robot-state-publisher python3-colcon-common-extensions
+source /opt/ros/humble/setup.bash
+# Jika dependensi belum tersedia, install ros-humble-gazebo-ros-pkgs dan robot-state-publisher.
 colcon build --base-paths robot --symlink-install --packages-select lf_description
 source install/setup.bash
 ros2 launch lf_description sim.launch.py
 ```
+
+Untuk Docker tanpa GUI, jalankan `ros2 launch lf_description sim.launch.py gui:=false`.
 
 Terminal kedua, dari root repo, source ROS dan install/setup.bash, lalu:
 
@@ -46,4 +48,6 @@ Periksa `ros2 topic echo /odom --once`, `ros2 topic echo /joint_states --once` d
 
 World hanya bidang uji kosong, bukan line map tugas. Belum ada algoritma line following atau tuning final.
 
-Referensi: https://gazebosim.org/docs/harmonic/moving_robot/ dan https://gazebosim.org/docs/harmonic/ros2_interop/
+Referensi: https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Diff-drive
+
+Catatan: config/bridge.yaml merupakan arsip konfigurasi Harmonic sebelumnya, tidak digunakan oleh launch Classic.
