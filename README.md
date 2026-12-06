@@ -24,8 +24,8 @@ Repository tugas Robotika untuk merancang robot Line Follower (LF), membuat lint
 
 - [x] Membuat repository dan struktur awal
 - [ ] Menambahkan seluruh anggota sebagai collaborator
-- [ ] Menyiapkan environment simulasi
-- [ ] Membuat model robot LF
+- [x] Menyiapkan environment simulasi pada container pengujian
+- [x] Membuat model robot LF V3 dan uji manual
 - [ ] Membuat lintasan
 - [ ] Implementasi kontrol dan tuning
 - [ ] Pengujian simulasi
@@ -34,7 +34,7 @@ Repository tugas Robotika untuk merancang robot Line Follower (LF), membuat lint
 
 ## Cara menjalankan simulasi
 
-Simulator, versi dependensi, dan perintah setup akan ditambahkan setelah environment ditentukan. Belum ada simulasi yang siap dijalankan pada tahap ini.
+ROS 2 Humble + Gazebo Classic 11.10.2. Model V3 berhasil tampil dan kontrol keyboard dilaporkan berjalan pada container `line_follower_sim`. Panduan: [Tutorial pemasangan dan integrasi](docs/tutorial_simulasi.md). Paket robot: [lf_description](robot/lf_description/README.md).
 
 ## Anggota dan pembagian tugas
 
@@ -67,4 +67,4 @@ git push -u origin feat/nama-tugas
 - Laporan: [docs/laporan.md](docs/laporan.md)
 - Video demonstrasi: tautan akan ditambahkan setelah video dibuat dan lokasi pengumpulan dipastikan.
 
-**Status:** Inisialisasi proyek. Model robot, lintasan, parameter tuning, dan hasil simulasi belum tersedia.
+**Status:** Model V3 dan kendali manual tersedia. Line map final, sensor kamera, kontrol otomatis, tuning dan pengujian integrasi belum selesai.
