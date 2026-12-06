@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="lf_test">
+    <physics name="physics" type="ode"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <light name="sun" type="directional"><pose>0 0 5 0 0 0</pose><diffuse>0.9 0.9 0.9 1</diffuse><direction>-0.5 0.1 -0.9</direction></light>
+    <model name="ground"><static>true</static><link name="ground_link">
+      <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>10 10</size></plane></geometry></collision>
+      <visual name="visual"><geometry><plane><normal>0 0 1</normal><size>10 10</size></plane></geometry><material><ambient>0.75 0.75 0.75 1</ambient><diffuse>0.75 0.75 0.75 1</diffuse></material></visual>
+    </link></model>
+    <!-- Flat visual-only black stripe; not the group's final map. -->
+    <model name="camera_test_line">
+      <static>true</static>
+      <pose>0.65 0 0.001 0 0 0</pose>
+      <link name="line"><visual name="stripe">
+        <geometry><box><size>1.30 0.025 0.001</size></box></geometry>
+        <material><ambient>0.01 0.01 0.01 1</ambient><diffuse>0.01 0.01 0.01 1</diffuse></material>
+      </visual></link>
+    </model>
+  </world>
+</sdf>

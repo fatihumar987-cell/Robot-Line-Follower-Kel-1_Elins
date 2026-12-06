@@ -56,3 +56,6 @@ World hanya bidang uji kosong, bukan line map tugas. Launch opsional `map.launch
 Referensi: https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Diff-drive
 
 Catatan: config/bridge.yaml merupakan arsip konfigurasi Harmonic sebelumnya, tidak digunakan oleh launch Classic.
+
+## Camera extension (experimental)
+See [camera description](../../docs/camera_description.md). This branch adds a virtual RGB sensor and test stripe world; camera runtime validation is pending. Earlier camera placeholder coordinates in the historical specification are superseded by the camera description.
