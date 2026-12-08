@@ -1,15 +1,5 @@
-# Editor and OS files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Python cache and local environment
+build/
+install/
+log/
 __pycache__/
-*.py[cod]
-.venv/
-
-# Local credentials and logs
-.env
-.env.local
-*.log
+*.pyc
