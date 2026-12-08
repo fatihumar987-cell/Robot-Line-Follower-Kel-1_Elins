@@ -1,48 +1,89 @@
-# Laporan Proyek Robot Line Follower IR
+# Laporan Robot Line Follower — Kelompok 5
 
-**Kelompok 1 · Elektronika dan Instrumentasi UGM**
+Elektronika dan Instrumentasi — Universitas Gadjah Mada
 
-## 1. Latar belakang dan tujuan
+## 1. Anggota kelompok dan pembagian tugas
 
-Robot *line follower* perlu mengoreksi arah secara terus-menerus ketika melintasi garis lurus dan tikungan. Proyek ini menguji kemampuan robot mempertahankan posisi di atas pita hitam dengan menggunakan sensor pantulan IR virtual. Robot disimulasikan di Gazebo Classic 11.10.2 dan dikendalikan melalui ROS 2 Humble. Target kecepatan dapat diubah selama simulasi dalam rentang 0,0–0,50 m/s.
+| Anggota | Pembagian tugas |
+|---|---|
+| Fatih Umar | Model robot URDF |
+| Muhammad Daffa | Program kontrol |
+| Christopher Abel | Lintasan dan sensor |
+| Radith Rahmana | Integrasi dan pengujian |
 
-## 2. Perancangan sistem
+## 2. Pendahuluan dan tujuan
 
-| Bagian | Penerapan | Dokumentasi |
-|---|---|---|
-| Model robot | Dua roda penggerak berdiameter 56 mm, jarak antarroda 170 mm, dan caster depan | [01 · Model robot](docs/01-model.md) |
-| Lintasan dan sensor | Tiga sirkuit tertutup dengan pita 5 cm serta tujuh sensor IR yang dipasang 18 cm di depan poros roda | [02 · Lintasan dan sensor](docs/02-lintasan-sensor.md) |
-| Pengendali | Posisi garis diperkirakan dari rata-rata berbobot pembacaan sensor. Kecepatan dikurangi ketika perlu membelok lebih tajam | [03 · Program kontrol](docs/03-kontrol.md) |
-| Integrasi dan uji | Peluncur memilih world, memunculkan robot, dan menjalankan pengendali. Monitor putaran mengukur posisi dari odometri | [04 · Pengujian](docs/04-pengujian.md) |
+Robot *line follower* mengikuti garis pada permukaan lantai dengan mengoreksi arah geraknya saat posisi garis berubah terhadap sensor. Pada proyek ini, garis hitam dilacak dengan sensor pantulan inframerah (IR) virtual. Pengujian dilakukan di Gazebo melalui ROS 2.
 
-![Peta tiga sirkuit dan arah awal robot](docs/images/peta-sirkuit.png)
+Tujuan proyek ini adalah membuat robot yang mampu menyelesaikan satu putaran atau lebih pada sirkuit oval, segitiga, dan chicane. Target kecepatan harus dapat diatur dari 0,0 sampai 0,50 m/s. Kinerja dinilai dari waktu putaran dan simpangan pusat robot terhadap garis tengah lintasan.
 
-```mermaid
-flowchart LR
-    A["Pantulan 7 sensor IR"] --> B["Perkiraan posisi garis"]
-    B --> C["Pengendali ROS 2"]
-    C --> D["Perintah /cmd_vel"]
-    D --> E["Penggerak roda"]
+## 3. Desain robot dan lintasan
+
+Robot menggunakan dua roda penggerak berdiameter 56 mm dengan jarak antarpusat 170 mm. Kedua roda dapat bergerak dengan kecepatan berbeda untuk membelokkan robot. Caster depan membantu menopang badan robot. Tujuh sensor IR virtual dipasang berjajar 180 mm di depan poros roda, dengan jarak 20 mm antarsensor.
+
+Garis hitam memiliki lebar 5 cm. Pada model Gazebo, nilai pantulan nominal lantai terang adalah 100 dan nilai pantulan garis hitam adalah 10. Nilai tersebut adalah satuan simulasi. Susunan sensor memanfaatkan perbedaan pantulan untuk memperkirakan letak garis relatif terhadap robot.
+
+| Sirkuit | Karakter lintasan | Panjang |
+|---|---|---:|
+| Oval | Ruas lurus panjang dengan tikungan lebar | 7,61 m |
+| Segitiga | Tiga tikungan membulat dengan radius berbeda | 6,10 m |
+| Chicane | Perubahan arah belok kiri–kanan dan ruas lurus panjang | 13,62 m |
+
+![Peta sirkuit dan posisi awal robot](docs/images/peta-sirkuit.png)
+
+[Rincian model robot](docs/01-model.md) · [Rincian lintasan dan sensor](docs/02-lintasan-sensor.md)
+
+## 4. Environment dan metode simulasi
+
+Proyek menggunakan Ubuntu 22.04, ROS 2 Humble, Gazebo Classic 11.10.2, dan colcon. Paket `lf_description` berisi model robot, `lf_world` berisi lintasan, `lf_control` menjalankan pengendali, dan `lf_bringup` mengintegrasikan ketiganya. Contoh perintah setelah lingkungan dan workspace disiapkan ada di bawah.
+
+```bash
+ros2 launch lf_bringup simulation.launch.py track:=chicane speed:=0.5
 ```
 
-## 3. Metode pengujian
+1. Robot ditempatkan di titik awal standar dengan posisi (0, 0) m dan arah 0 rad menghadap +X.
+2. Setiap sirkuit dijalankan selama dua putaran berturut-turut pada target 0,50 m/s.
+3. Monitor membaca `/odom`, memproyeksikan posisi robot ke garis tengah lintasan, lalu mencatat waktu putaran dan simpangan maksimum. Pusat robot dinilai berada di dalam pita jika simpangannya tidak melebihi 2,50 cm.
+4. Setiap sirkuit diuji satu putaran tambahan dengan posisi awal bergeser 2 cm dan arah awal 0,08 rad menuju garis. Perubahan target saat simulasi berjalan juga diuji.
 
-Robot dijalankan dari posisi awal standar dengan target 0,50 m/s. Setiap sirkuit diuji selama dua putaran berturut-turut. Monitor membaca `/odom` dan menghitung simpangan pusat robot terhadap garis tengah. Dengan pita selebar 5 cm, pusat robot dinilai berada di dalam pita apabila simpangannya tidak melebihi 2,50 cm. Uji tambahan dilakukan satu putaran per sirkuit dari posisi awal bergeser 2 cm dan arah awal 0,08 rad menuju garis.
+[Panduan instalasi dan build](README.md) · [Langkah mengulang pengujian](docs/04-pengujian.md)
 
-## 4. Hasil dan pembahasan
+## 5. Algoritma kontrol dan tuning
 
-| Sirkuit | Putaran 1 | Putaran 2 | Simpangan maksimum |
+Node pengendali menerima intensitas pantulan dari ketujuh sensor. Intensitas tiap modul dirata-ratakan dari sinar yang valid, lalu dikonversi menjadi bobot gelap. Pantulan yang mendekati nilai garis hitam mendapat bobot lebih besar. Perkiraan posisi garis dihitung dari jumlah posisi sensor dikali bobot masing-masing, dibagi jumlah bobot.
+
+Posisi garis positif menghasilkan koreksi ke kiri, sedangkan posisi negatif menghasilkan koreksi ke kanan. Perintah maju dan putar diterbitkan melalui `/cmd_vel`. Kecepatan maju diturunkan ketika garis mendekati tepi susunan sensor. Pembatas tambahan menjaga hasil kali kecepatan maju dan besar kecepatan sudut pada perintah tetap di bawah atau sama dengan 0,22 m/s².
+
+| Parameter tuning | Nilai | Fungsi |
+|---|---:|---|
+| Target maju bawaan | 0,25 m/s | Kecepatan awal jika argumen `speed` tidak diisi |
+| Rentang target maju | 0,0–0,50 m/s | Dapat diubah lewat `forward_speed` |
+| Awal perlambatan berbasis simpangan | 12 mm | Koreksi diperkuat saat garis bergeser lebih jauh |
+| Masa toleransi kehilangan garis | 0,12 s | Koreksi terakhir dipakai pada kecepatan rendah selama kehilangan sesaat |
+| Batas usia pembacaan sensor | 0,30 s | Perintah gerak menjadi nol saat data kedaluwarsa |
+
+[Rincian pengendali dan unit test](docs/03-kontrol.md)
+
+## 6. Hasil pengujian dan pembahasan
+
+| Sirkuit | Putaran 1 | Putaran 2 | Simpangan maksimum dari garis tengah |
 |---|---:|---:|---:|
 | Oval | 17,60 s | 17,54 s | 0,77 cm |
 | Segitiga | 15,28 s | 15,20 s | 1,18 cm |
 | Chicane | 30,44 s | 30,42 s | 1,05 cm |
 
-Seluruh waktu di atas menggunakan jam simulasi. Simpangan terbesar dari posisi awal standar adalah 1,18 cm pada segitiga. Ketiga uji dengan posisi awal bergeser juga selesai, dengan simpangan maksimum 2,00 cm yang tercatat sejak posisi awal. Empat paket ROS 2 berhasil dibangun dan tujuh pengujian unit pengendali lulus.
+Waktu pada tabel adalah waktu simulasi. Simpangan terbesar dari posisi awal standar adalah 1,18 cm pada sirkuit segitiga. Nilai itu masih di bawah batas tepi pita 2,50 cm. Semua uji dengan posisi awal bergeser juga menyelesaikan satu putaran. Pada uji tersebut, simpangan maksimum 2,00 cm tercatat sejak posisi awal.
 
-Target 0,55 m/s ditolak saat simulasi berjalan. Target 0,0 m/s menghasilkan perintah gerak nol dan target 0,50 m/s dapat diterapkan kembali. Batas 0,50 m/s berlaku pada setelan dan perintah maju. Odometri sempat membaca 0,515 m/s pada uji posisi awal bergeser karena dinamika roda simulasi.
+Keempat paket berhasil dibangun dan tujuh unit test pengendali lulus. Pada uji perubahan parameter, target 0,55 m/s ditolak, target 0,0 m/s menghasilkan perintah maju dan putar nol, dan target 0,50 m/s dapat diterapkan kembali. Odometri sempat membaca 0,515 m/s pada uji posisi awal bergeser. Batas 0,50 m/s diterapkan pada setelan dan perintah maju. Pembacaan odometri dipengaruhi oleh dinamika gerak dalam simulator.
 
-## 5. Kesimpulan
+## 7. Kesimpulan
 
-Pada kondisi pengujian, robot dapat menyelesaikan dua putaran di masing-masing sirkuit dengan pusat robot tetap berada dalam lebar pita. Perlambatan saat membelok menjaga koreksi arah ketika kelengkungan lintasan meningkat. Hasil ini mengukur kinerja robot dan sensor virtual di Gazebo. Akurasi sensor IR fisik memerlukan pengujian tersendiri.
+Robot dengan tujuh sensor IR virtual berhasil menyelesaikan dua putaran berturut-turut pada oval, segitiga, dan chicane dengan target 0,50 m/s. Pusat robot berada dalam lebar pita pada skenario yang diuji. Pengaturan target kecepatan saat simulasi berjalan juga berfungsi. Hasil ini berlaku untuk model, lintasan, dan kondisi pengujian di Gazebo.
 
-[Petunjuk menjalankan proyek](README.md) · [Rincian pengujian](docs/04-pengujian.md)
+## 8. Referensi dan video demonstrasi
+
+- [Dokumentasi ROS 2 Humble](https://docs.ros.org/en/humble/)
+- [ROS Index · gazebo_ros_pkgs untuk Humble](https://index.ros.org/p/gazebo_ros_pkgs/)
+- [Dokumentasi teknis dan metode pengujian proyek](docs/04-pengujian.md)
+
+**Video demonstrasi** · Tautan belum tersedia.
