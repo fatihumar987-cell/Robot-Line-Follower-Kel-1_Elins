@@ -80,10 +80,7 @@ Keempat paket berhasil dibangun dan tujuh unit test pengendali lulus. Pada uji p
 
 Robot dengan tujuh sensor IR virtual berhasil menyelesaikan dua putaran berturut-turut pada oval, segitiga, dan chicane dengan target 0,50 m/s. Pusat robot berada dalam lebar pita pada skenario yang diuji. Pengaturan target kecepatan saat simulasi berjalan juga berfungsi. Hasil ini berlaku untuk model, lintasan, dan kondisi pengujian di Gazebo.
 
-## 8. Referensi dan video demonstrasi
+## 8. Dokumentasi
 
-- [Dokumentasi ROS 2 Humble](https://docs.ros.org/en/humble/)
-- [ROS Index · gazebo_ros_pkgs untuk Humble](https://index.ros.org/p/gazebo_ros_pkgs/)
 - [Dokumentasi teknis dan metode pengujian proyek](docs/04-pengujian.md)
-
-**Video demonstrasi** · Tautan belum tersedia.
+- [Video Demonstrasi](https://drive.google.com/drive/folders/13uLRJQLrlGwylqqQ1loM8cMUe0nyPGBs?usp=sharing)
